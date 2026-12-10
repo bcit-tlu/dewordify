@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   # Run release-please on main. It creates/updates the release PR and, when
-  # a release is merged, dispatches the image retag workflow.
+  # a release is merged, dispatches the chart publish and image retag workflows.
   release:
     uses: bcit-tlu/.github/.github/workflows/release-please.yaml@main
     permissions:
@@ -20,5 +20,6 @@ jobs:
       actions: write        # for dispatch_workflows
     with:
       dispatch_workflows: |
+        helm-publish.yaml
         release-retag.yaml
     secrets: inherit
