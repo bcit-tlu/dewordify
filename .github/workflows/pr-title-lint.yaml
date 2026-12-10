@@ -1,0 +1,21 @@
+name: pr-title-lint
+
+# Enforce Conventional Commit PR titles so release-please can parse changes.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # Validate that the PR title follows Conventional Commits. Failures are
+  # explained in the job summary and an error annotation.
+  lint:
+    uses: bcit-tlu/.github/.github/workflows/pr-title-lint.yaml@main
+    permissions:
+      contents: read
+      pull-requests: read
